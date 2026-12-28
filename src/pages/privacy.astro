@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const title = 'Privacy — Fathermore';
+const description = `How the Fathermore developer site at fathermore.deenote.app handles privacy. Contact ${site.email}.`;
+---
+
+<Base title={title} description={description} path="/privacy">
+  <article class="page">
+    <div class="wrap about-grid">
+      <div>
+        <h1>Privacy</h1>
+        <p class="updated">Last updated: {site.privacyUpdated}</p>
+      </div>
+      <div class="prose">
+        <p>
+          This website, fathermore.deenote.app, is the developer site of Fathermore, run by {site.founder} in {site.locality}.
+        </p>
+        <p>
+          The site is static. It does not use analytics, advertising, tracking scripts or cookies, and it has no forms or accounts.
+        </p>
+        <p>
+          Like most websites, the hosting provider (Vercel) may process technical request data such as IP address and browser type to deliver and protect the site.
+        </p>
+        <p>
+          Each Fathermore app has its own privacy policy. For PikoPix, see the <a href="https://pikopix-privacy.vercel.app">PikoPix Privacy Policy</a>.
+        </p>
+        <p>
+          Questions: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>

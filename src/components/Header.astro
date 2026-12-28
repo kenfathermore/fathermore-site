@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = path === '/';
+const isPrivacy = path === '/privacy';
+---
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="/">{site.name}</a>
+    <nav class="nav" aria-label="Primary">
+      <a href={isHome ? '#apps' : '/#apps'}>Apps</a>
+      <a href="/privacy" aria-current={isPrivacy ? 'page' : undefined}>Privacy</a>
+      <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
+    </nav>
+  </div>
+</header>
